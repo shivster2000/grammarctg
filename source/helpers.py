@@ -54,7 +54,7 @@ def get_prompt(construction, n_examples=5, mark_words=True):
     return prompt
 
 def get_egp():
-    egp = pd.read_excel('../data/English Grammar Profile Online.xlsx')
+    egp = pd.read_excel('/content/grammarctg/data/English Grammar Profile Online.xlsx')
     # remove learner information from examples
     egp['Example'] = egp['Example'].str.replace(r"\(.*\)", "", regex=True).str.strip()
     egp['Type'] = egp['guideword'].apply(lambda x: 'FORM/USE' if 'FORM/USE' in x 
@@ -64,7 +64,7 @@ def get_egp():
     return egp
 
 # functions
-def map_egp_id(file_path='../data/egp_list.xlsx', sheet_name='English Vocabulary Profile'):
+def map_egp_id(file_path='/content/grammarctg/data/egp_list.xlsx', sheet_name='English Vocabulary Profile'):
     # Read the Excel file
     df = pd.read_excel(file_path, sheet_name=sheet_name)
 
